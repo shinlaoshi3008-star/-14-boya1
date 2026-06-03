@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 14 · 我喜欢浅颜色的 — Tôi thích đồ màu nhạt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF6EC;
+    --paper-2:#F4ECDB;
+    --ink:#23211C;
+    --ink-soft:#5b5648;
+    --cinnabar:#C8442E;
+    --cinnabar-d:#9e3220;
+    --jade:#2C6E5A;
+    --jade-l:#46977e;
+    --gold:#C99A3A;
+    --line:#e2d8c2;
+    --shadow:0 14px 40px -18px rgba(50,40,20,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% -5%, #fff8ec 0, transparent 45%),
+      radial-gradient(circle at 90% 0%, #f6ecd6 0, transparent 40%),
+      var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .zh{font-family:'Noto Serif SC',serif;}
+  .brush{font-family:'Ma Shan Zheng',cursive;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 80% 120%, rgba(44,110,90,.35), transparent 55%),
+      linear-gradient(135deg,#2a2620,#3a352b);
+    color:#f5ecd8;padding:54px 0 60px;
+    border-bottom:5px solid var(--cinnabar);
+  }
+  header.hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:22px 22px;opacity:.6}
+  .hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:30px;justify-content:space-between}
+  .hero-tag{display:inline-block;font-family:'Fraunces';font-style:italic;letter-spacing:.5px;
+    color:var(--gold);font-size:1.05rem;margin-bottom:6px}
+  .hero h1{font-family:'Fraunces';font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:1.02}
+  .hero h1 .zh{font-family:'Ma Shan Zheng';color:#fff;display:block;font-size:clamp(3rem,9vw,5.6rem);line-height:1;margin-bottom:6px}
+  .hero p.sub{color:#d9cdb2;margin-top:10px;max-width:430px}
+  .hero .pinyin{color:var(--jade-l);font-weight:500;letter-spacing:.3px;margin-top:4px}
+  .seal{
+    flex:0 0 auto;width:130px;height:130px;border-radius:18px;
+    background:var(--cinnabar);color:#fff;display:grid;place-content:center;text-align:center;
+    box-shadow:0 0 0 4px rgba(255,255,255,.12), inset 0 0 0 3px rgba(255,255,255,.35);
+    transform:rotate(-4deg);font-family:'Ma Shan Zheng';
+  }
+  .seal b{font-size:2.7rem;line-height:1;display:block}
+  .seal span{font-size:.78rem;letter-spacing:2px;font-family:'Be Vietnam Pro';font-weight:600}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:30;background:rgba(251,246,236,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px}
+  nav button{
+    border:none;background:transparent;font-family:'Be Vietnam Pro';font-weight:600;
+    color:var(--ink-soft);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    font-size:.95rem;transition:.18s;
+  }
+  nav button:hover{color:var(--ink)}
+  nav button.active{background:var(--cinnabar);color:#fff;box-shadow:0 6px 16px -8px var(--cinnabar)}
+
+  section.panel{display:none;padding:46px 0 60px;animation:fade .4s ease}
+  section.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-head .num{font-family:'Ma Shan Zheng';color:var(--cinnabar);font-size:2.6rem;line-height:.8}
+  .sec-head h2{font-family:'Fraunces';font-weight:900;font-size:1.9rem}
+  .sec-head h2 small{display:block;font-family:'Be Vietnam Pro';font-weight:500;font-size:.95rem;color:var(--ink-soft)}
+  .lead{color:var(--ink-soft);max-width:680px;margin:6px 0 28px}
+
+  /* ---------- FLASHCARDS (warm-up) ---------- */
+  .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .flip{perspective:1000px;height:175px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;
+    place-content:center;text-align:center;padding:12px;box-shadow:var(--shadow)}
+  .face.front{background:linear-gradient(160deg,#fff,#fbf2df);border:1px solid var(--line)}
+  .face.front .emoji{font-size:2.6rem;line-height:1}
+  .face.front .zh{font-size:2.4rem;color:var(--ink);margin-top:2px}
+  .face.front .hint{position:absolute;bottom:9px;left:0;right:0;font-size:.72rem;color:#b6ab92}
+  .face.back{background:linear-gradient(160deg,var(--jade),#244e41);color:#fff;transform:rotateY(180deg)}
+  .face.back .py{font-weight:700;color:#ffe7b8;font-size:1.15rem}
+  .face.back .mean{font-size:1rem;margin-top:4px}
+  .swatch-dot{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;border:2px solid rgba(0,0,0,.12)}
+
+  /* ---------- VOCAB ---------- */
+  .filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .filterbar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
+    cursor:pointer;font-family:'Be Vietnam Pro';font-weight:600;font-size:.86rem;color:var(--ink-soft);transition:.15s}
+  .filterbar button.active{background:var(--jade);color:#fff;border-color:var(--jade)}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .vcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;
+    box-shadow:0 10px 26px -20px rgba(50,40,20,.5);position:relative;transition:.2s}
+  .vcard:hover{transform:translateY(-3px);box-shadow:0 18px 34px -20px rgba(50,40,20,.55)}
+  .vcard .pos{position:absolute;top:14px;right:14px;font-size:.72rem;font-weight:700;color:#fff;
+    background:var(--gold);padding:3px 9px;border-radius:999px}
+  .vtop{display:flex;align-items:center;gap:14px}
+  .vchar{font-family:'Ma Shan Zheng';font-size:3.1rem;line-height:1;color:var(--cinnabar);cursor:pointer;
+    transition:.15s}
+  .vchar:hover{color:var(--cinnabar-d);transform:scale(1.06)}
+  .vemoji{font-size:2.6rem;line-height:1}
+  .vmeta .py{font-weight:700;color:var(--jade);font-size:1.1rem}
+  .vmeta .hv{font-size:.8rem;color:#a89a7d;font-style:italic}
+  .vmean{margin-top:10px;font-weight:600}
+  .vex{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:.92rem}
+  .vex .exzh{font-family:'Noto Serif SC';color:var(--ink)}
+  .vex .exvi{color:var(--ink-soft);font-size:.86rem}
+  .speak{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper-2);cursor:pointer;font-size:.8rem;margin-left:6px;vertical-align:middle}
+  .speak:hover{background:var(--cinnabar);color:#fff;border-color:var(--cinnabar)}
+
+  /* ---------- ACTIVITIES ---------- */
+  .activity{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .activity h3{font-family:'Fraunces';font-weight:600;font-size:1.3rem;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .activity h3 .chip{font-size:.7rem;font-weight:700;background:var(--cinnabar);color:#fff;padding:3px 10px;border-radius:999px;font-family:'Be Vietnam Pro'}
+  .activity .desc{color:var(--ink-soft);font-size:.9rem;margin-bottom:18px}
+  .match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .match-col{display:flex;flex-direction:column;gap:10px}
+  .match-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#a89a7d;text-align:center}
+  .mbtn{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:12px;cursor:pointer;
+    font-weight:600;transition:.15s;font-family:'Be Vietnam Pro';text-align:center}
+  .mbtn .zh{font-size:1.4rem}
+  .mbtn:hover{border-color:var(--jade)}
+  .mbtn.sel{border-color:var(--cinnabar);background:#fdeee9;box-shadow:0 0 0 2px rgba(200,68,46,.18)}
+  .mbtn.done{background:var(--jade);color:#fff;border-color:var(--jade);cursor:default;opacity:.65}
+  .mbtn.wrong{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .builder .qline{font-family:'Noto Serif SC';font-size:1.05rem;color:var(--ink-soft);margin-bottom:6px}
+  .answer-zone{min-height:54px;border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:var(--paper)}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tile{font-family:'Noto Serif SC';background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;
+    font-size:1.25rem;cursor:pointer;transition:.12s;user-select:none}
+  .tile:hover{border-color:var(--cinnabar);transform:translateY(-2px)}
+  .tile.used{opacity:.25;pointer-events:none}
+  .answer-zone .tile{background:var(--jade);color:#fff;border-color:var(--jade)}
+  .q-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:'Be Vietnam Pro';font-size:.9rem;transition:.15s}
+  .btn-primary{background:var(--cinnabar);color:#fff}
+  .btn-primary:hover{background:var(--cinnabar-d)}
+  .btn-ghost{background:var(--paper-2);color:var(--ink-soft)}
+  .btn-ghost:hover{background:var(--line)}
+  .feedback{font-weight:700;margin-left:6px}
+  .feedback.ok{color:var(--jade)}
+  .feedback.no{color:var(--cinnabar)}
+  .progress{font-size:.85rem;color:#a89a7d}
+
+  /* ---------- GRAMMAR ---------- */
+  .gcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--cinnabar);border-radius:14px;
+    padding:20px 22px;margin-bottom:18px;box-shadow:0 10px 26px -22px rgba(50,40,20,.5)}
+  .gcard h3{font-family:'Fraunces';font-weight:600;font-size:1.25rem;margin-bottom:6px}
+  .gcard h3 .zh{color:var(--cinnabar)}
+  .gcard .rule{color:var(--ink-soft);font-size:.94rem}
+  .gcard .formula{display:inline-block;background:var(--paper-2);border:1px dashed var(--gold);border-radius:8px;
+    padding:6px 12px;margin:10px 0;font-family:'Noto Serif SC';font-weight:600}
+  .egs{list-style:none;margin-top:8px;display:grid;gap:7px}
+  .egs li{padding-left:18px;position:relative;font-size:.95rem}
+  .egs li::before{content:"›";position:absolute;left:0;color:var(--cinnabar);font-weight:900}
+  .egs .exzh{font-family:'Noto Serif SC'}
+  .egs .exvi{color:var(--ink-soft);font-size:.85rem}
+  .quiz{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .qitem{padding:14px 0;border-bottom:1px solid var(--line)}
+  .qitem:last-child{border-bottom:none}
+  .qitem .q{font-family:'Noto Serif SC';font-size:1.08rem;margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 16px;cursor:pointer;
+    font-family:'Noto Serif SC';font-size:1.05rem;transition:.12s}
+  .opt:hover{border-color:var(--jade)}
+  .opt.correct{background:var(--jade);color:#fff;border-color:var(--jade)}
+  .opt.incorrect{background:#fdeee9;border-color:var(--cinnabar);color:var(--cinnabar)}
+
+  /* ---------- DIALOGUE ---------- */
+  .dialogue{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+  .dia-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+  .line{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+  .line.b{flex-direction:row-reverse;text-align:right}
+  .avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-content:center;font-size:1.3rem;color:#fff}
+  .av-a{background:var(--cinnabar)} .av-b{background:var(--jade)}
+  .bubble{max-width:78%;background:var(--paper-2);border-radius:16px;padding:12px 16px;position:relative;cursor:pointer;transition:.15s}
+  .line.b .bubble{background:#e8f1ec}
+  .bubble:hover{box-shadow:0 0 0 2px var(--gold)}
+  .bubble .zh{font-family:'Noto Serif SC';font-size:1.15rem}
+  .bubble .py{color:var(--jade);font-size:.82rem;font-weight:600}
+  .bubble .vi{color:var(--ink-soft);font-size:.84rem;margin-top:3px}
+  .bubble.hide-vi .vi,.bubble.hide-py .py{display:none}
+  .note{background:var(--paper-2);border-radius:14px;padding:14px 18px;font-size:.88rem;color:var(--ink-soft);margin-top:18px;border:1px dashed var(--line)}
+  .note b{color:var(--ink)}
+
+  footer{background:#2a2620;color:#cdbf9f;text-align:center;padding:28px 20px;font-size:.85rem}
+  footer .brush{color:#fff;font-size:1.4rem}
+  @media(max-width:560px){.match-wrap{grid-template-columns:1fr}.bubble{max-width:88%}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="hero-tag">第十四课 · Bài 14</span>
+      <h1><span class="zh">我喜欢浅颜色的</span>Tôi thích đồ màu nhạt</h1>
+      <p class="pinyin">Wǒ xǐhuan qiǎn yánsè de</p>
+      <p class="sub">Chủ điểm: quần áo · màu sắc · lượng từ · cách miêu tả đồ vật. Học từ mới, luyện tương tác, ngữ pháp trọng tâm và hội thoại có phần nghe.</p>
+    </div>
+    <div class="seal"><b>汉</b><span>HÁN NGỮ</span></div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap" id="navbar">
+    <button class="active" data-t="kd">Khởi động</button>
+    <button data-t="tm">Từ mới</button>
+    <button data-t="lt">Luyện tập</button>
+    <button data-t="np">Ngữ pháp</button>
+    <button data-t="ht">Hội thoại</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ KHỞI ĐỘNG ============ -->
+  <section class="panel show" id="kd">
+    <div class="sec-head"><span class="num">起</span><h2>Khởi động<small>Lật thẻ từ — đoán nghĩa trước khi xem đáp án</small></h2></div>
+    <p class="lead">Nhấp vào từng thẻ để lật. Mặt trước là chữ Hán / hình ảnh, mặt sau là phiên âm và nghĩa. Hãy thử đoán to thành tiếng trước khi lật nhé!</p>
+    <div class="cardgrid" id="warmupGrid"></div>
+  </section>
+
+  <!-- ============ TỪ MỚI ============ -->
+  <section class="panel" id="tm">
+    <div class="sec-head"><span class="num">生</span><h2>Từ mới<small>生词 — bấm vào chữ Hán 🔊 để nghe phát âm</small></h2></div>
+    <p class="lead">Lọc theo nhóm để học có hệ thống. Mỗi thẻ gồm chữ Hán, phiên âm, âm Hán Việt, từ loại, nghĩa và ví dụ đơn giản.</p>
+    <div class="filterbar" id="vfilter"></div>
+    <div class="vgrid" id="vocabGrid"></div>
+  </section>
+
+  <!-- ============ LUYỆN TẬP ============ -->
+  <section class="panel" id="lt">
+    <div class="sec-head"><span class="num">练</span><h2>Luyện tập từ vựng<small>练习 — hai hoạt động ôn tập tương tác</small></h2></div>
+
+    <div class="activity">
+      <h3><span class="chip">Hoạt động 1</span> Ghép từ — 连词</h3>
+      <p class="desc">Bấm một chữ Hán bên trái, rồi bấm nghĩa tiếng Việt tương ứng bên phải. Ghép đúng sẽ chuyển xanh.</p>
+      <div class="match-wrap">
+        <div class="match-col"><h4>汉语 · Tiếng Trung</h4><div id="matchLeft"></div></div>
+        <div class="match-col"><h4>Tiếng Việt</h4><div id="matchRight"></div></div>
+      </div>
+      <div style="margin-top:14px" class="q-nav">
+        <button class="btn btn-ghost" onclick="initMatch()">↻ Làm lại</button>
+        <span class="progress" id="matchProg">Đã ghép 0/6</span>
+      </div>
+    </div>
+
+    <div class="activity builder">
+      <h3><span class="chip">Hoạt động 2</span> Sắp xếp câu — 排列句子</h3>
+      <p class="desc">Bấm các thẻ chữ theo đúng thứ tự để tạo thành câu hoàn chỉnh. Bấm vào thẻ trong khung trên để bỏ ra.</p>
+      <div class="qline" id="builderHint"></div>
+      <div class="answer-zone" id="builderAnswer"></div>
+      <div class="bank" id="builderBank"></div>
+      <div class="q-nav">
+        <button class="btn btn-primary" onclick="checkBuilder()">Kiểm tra</button>
+        <button class="btn btn-ghost" onclick="resetBuilder()">Xoá</button>
+        <button class="btn btn-ghost" onclick="nextBuilder()">Câu tiếp →</button>
+        <span class="feedback" id="builderFb"></span>
+        <span class="progress" id="builderProg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NGỮ PHÁP ============ -->
+  <section class="panel" id="np">
+    <div class="sec-head"><span class="num">语</span><h2>Ngữ pháp<small>语法重点 — trọng tâm ngắn gọn + bài luyện</small></h2></div>
+    <div id="grammarCards"></div>
+
+    <h3 style="font-family:'Fraunces';font-size:1.3rem;margin:26px 0 14px">✎ Bài luyện tập — Chọn từ đúng</h3>
+    <div class="quiz" id="grammarQuiz"></div>
+  </section>
+
+  <!-- ============ HỘI THOẠI ============ -->
+  <section class="panel" id="ht">
+    <div class="sec-head"><span class="num">课</span><h2>Hội thoại<small>课文 — Mua quần áo / 买衣服</small></h2></div>
+    <p class="lead">Bấm vào từng câu để nghe. Dùng các nút bên dưới để nghe cả bài hoặc ẩn phần dịch / phiên âm để tự luyện.</p>
+    <div class="dialogue">
+      <div class="dia-controls">
+        <button class="btn btn-primary" onclick="playAll()">▶ Nghe cả bài</button>
+        <button class="btn btn-ghost" onclick="toggleHide('vi')">👁 Ẩn/hiện tiếng Việt</button>
+        <button class="btn btn-ghost" onclick="toggleHide('py')">🔤 Ẩn/hiện phiên âm</button>
+      </div>
+      <div id="dialogueBox"></div>
+      <div class="note">
+        🎧 <b>Phần nghe:</b> trang dùng giọng đọc tiếng Trung tích hợp sẵn của trình duyệt (Web Speech). Nếu muốn gắn <b>file audio thu sẵn</b>, chỉ cần thêm thẻ
+        <code style="background:#fff;padding:1px 5px;border-radius:4px">&lt;audio src="bai14.mp3" controls&gt;</code> vào khu vực này.
+        <br>👥 <b>Luyện hội thoại:</b> ẩn tiếng Việt + phiên âm, đóng vai A hoặc B và đọc lại theo từng câu.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brush">学而时习之</div>
+  Bài 14 · 我喜欢浅颜色的 — Tài liệu học tiếng Trung tương tác · Soạn từ giáo án gốc
+</footer>
+
+<script>
+/* ============================ DATA ============================ */
+const vocab = [
+  // Quần áo
+  {h:"毛衣",py:"máoyī",hv:"Mao y",pos:"Danh từ",g:"qa",mean:"Áo len",emoji:"🧶",ex:"这件毛衣很好看。",exvi:"Chiếc áo len này rất đẹp."},
+  {h:"衬衫",py:"chènshān",hv:"Sấn sam",pos:"Danh từ",g:"qa",mean:"Áo sơ mi",emoji:"👔",ex:"我买了一件白衬衫。",exvi:"Tôi đã mua một chiếc sơ mi trắng."},
+  {h:"T恤",py:"T xù",hv:"T-tuất",pos:"Danh từ",g:"qa",mean:"Áo phông",emoji:"👕",ex:"这件T恤很便宜。",exvi:"Chiếc áo phông này rất rẻ."},
+  {h:"裤子",py:"kùzi",hv:"Khố tử",pos:"Danh từ",g:"qa",mean:"Cái quần",emoji:"👖",ex:"这条裤子有点儿大。",exvi:"Cái quần này hơi rộng."},
+  {h:"裙子",py:"qúnzi",hv:"Quần tử",pos:"Danh từ",g:"qa",mean:"Cái váy",emoji:"👗",ex:"她穿一条红裙子。",exvi:"Cô ấy mặc một chiếc váy đỏ."},
+  {h:"鞋",py:"xié",hv:"Hài",pos:"Danh từ",g:"qa",mean:"Giày",emoji:"👟",ex:"这双鞋很漂亮。",exvi:"Đôi giày này rất đẹp."},
+  // Lượng từ
+  {h:"件",py:"jiàn",hv:"Kiện",pos:"Lượng từ",g:"lt",mean:"Chiếc (áo)",emoji:"🔢",ex:"一件毛衣",exvi:"một chiếc áo len"},
+  {h:"条",py:"tiáo",hv:"Điều",pos:"Lượng từ",g:"lt",mean:"Cái (quần, váy)",emoji:"🔢",ex:"两条裤子",exvi:"hai cái quần"},
+  {h:"双",py:"shuāng",hv:"Song",pos:"Lượng từ",g:"lt",mean:"Đôi (giày)",emoji:"🔢",ex:"一双鞋",exvi:"một đôi giày"},
+  // Động từ
+  {h:"穿",py:"chuān",hv:"Xuyên",pos:"Động từ",g:"dt",mean:"Mặc (quần áo) / đi (giày)",emoji:"🧍",ex:"你要穿什么衣服？",exvi:"Bạn muốn mặc đồ gì?"},
+  {h:"丢",py:"diū",hv:"Đâu",pos:"Động từ",g:"dt",mean:"Mất, đánh rơi",emoji:"💸",ex:"新的车容易丢。",exvi:"Xe mới dễ bị mất."},
+  // Màu sắc
+  {h:"颜色",py:"yánsè",hv:"Nhan sắc",pos:"Danh từ",g:"ms",mean:"Màu, màu sắc",emoji:"🎨",ex:"你喜欢什么颜色？",exvi:"Bạn thích màu gì?"},
+  {h:"深",py:"shēn",hv:"Thâm",pos:"Tính từ",g:"ms",mean:"Đậm, sâu",emoji:"🟫",ex:"我喜欢深颜色。",exvi:"Tôi thích màu đậm."},
+  {h:"浅",py:"qiǎn",hv:"Thiển",pos:"Tính từ",g:"ms",mean:"Nhạt, nông",emoji:"🤍",ex:"她喜欢浅颜色的衣服。",exvi:"Cô ấy thích quần áo màu nhạt."},
+  {h:"白",py:"bái",hv:"Bạch",pos:"Tính từ",g:"ms",mean:"Trắng",color:"#ffffff",ex:"一件白衬衫",exvi:"một chiếc sơ mi trắng"},
+  {h:"黑",py:"hēi",hv:"Hắc",pos:"Tính từ",g:"ms",mean:"Đen",color:"#1a1a1a",ex:"黑色的鞋",exvi:"giày màu đen"},
+  {h:"红",py:"hóng",hv:"Hồng",pos:"Tính từ",g:"ms",mean:"Đỏ",color:"#D32F2F",ex:"红裙子",exvi:"váy đỏ"},
+  {h:"粉红",py:"fěnhóng",hv:"Phấn hồng",pos:"Tính từ",g:"ms",mean:"Hồng",color:"#F48FB1",ex:"粉红色很可爱。",exvi:"Màu hồng rất dễ thương."},
+  {h:"蓝",py:"lán",hv:"Lam",pos:"Tính từ",g:"ms",mean:"Xanh lam",color:"#1E88E5",ex:"蓝色的裤子",exvi:"quần màu xanh lam"},
+  {h:"绿",py:"lǜ",hv:"Lục",pos:"Tính từ",g:"ms",mean:"Xanh lá",color:"#43A047",ex:"绿色的T恤",exvi:"áo phông xanh lá"},
+  {h:"黄",py:"huáng",hv:"Hoàng",pos:"Tính từ",g:"ms",mean:"Vàng",color:"#FDD835",ex:"黄色的鞋",exvi:"giày màu vàng"},
+  {h:"紫",py:"zǐ",hv:"Tử",pos:"Tính từ",g:"ms",mean:"Tím",color:"#8E24AA",ex:"紫色的裙子",exvi:"váy màu tím"},
+  {h:"灰",py:"huī",hv:"Hôi",pos:"Tính từ",g:"ms",mean:"Xám",color:"#9E9E9E",ex:"灰色的毛衣",exvi:"áo len màu xám"},
+  {h:"橙",py:"chéng",hv:"Đặng",pos:"Tính từ",g:"ms",mean:"Cam",color:"#FB8C00",ex:"橙色很漂亮。",exvi:"Màu cam rất đẹp."},
+  // Tính từ miêu tả
+  {h:"好看",py:"hǎokàn",hv:"Hảo khán",pos:"Tính từ",g:"tt",mean:"Đẹp (nhìn)",emoji:"✨",ex:"这件衣服太好看了！",exvi:"Bộ đồ này đẹp quá!"},
+  {h:"漂亮",py:"piàoliang",hv:"Phiêu lượng",pos:"Tính từ",g:"tt",mean:"Xinh đẹp",emoji:"💃",ex:"她是最漂亮的同学。",exvi:"Cô ấy là bạn xinh nhất."},
+  {h:"帅",py:"shuài",hv:"Soái",pos:"Tính từ",g:"tt",mean:"Đẹp trai",emoji:"🤵",ex:"他很帅。",exvi:"Anh ấy rất đẹp trai."},
+  {h:"容易",py:"róngyì",hv:"Dung dị",pos:"Tính từ",g:"tt",mean:"Dễ",emoji:"👍",ex:"汉语不太容易。",exvi:"Tiếng Trung không dễ lắm."},
+  {h:"难",py:"nán",hv:"Nan",pos:"Tính từ",g:"tt",mean:"Khó",emoji:"😓",ex:"汉语难不难？",exvi:"Tiếng Trung có khó không?"},
+  {h:"脏",py:"zāng",hv:"Tạng",pos:"Tính từ",g:"tt",mean:"Bẩn",emoji:"🧼",ex:"这些衣服太脏了。",exvi:"Mấy bộ đồ này bẩn quá."},
+  {h:"干净",py:"gānjìng",hv:"Can tịnh",pos:"Tính từ",g:"tt",mean:"Sạch",emoji:"✨",ex:"他的房间比较干净。",exvi:"Phòng của anh ấy khá sạch."},
+  {h:"新",py:"xīn",hv:"Tân",pos:"Tính từ",g:"tt",mean:"Mới",emoji:"🆕",ex:"这辆车很新。",exvi:"Chiếc xe này rất mới."},
+  {h:"旧",py:"jiù",hv:"Cựu",pos:"Tính từ",g:"tt",mean:"Cũ",emoji:"📦",ex:"我的衣服都很旧。",exvi:"Quần áo của tôi đều rất cũ."},
+  {h:"便宜",py:"piányi",hv:"Tiện nghi",pos:"Tính từ",g:"tt",mean:"Rẻ",emoji:"💰",ex:"一百块三件，太便宜了。",exvi:"100 tệ 3 chiếc, rẻ quá."},
+  // Phó từ
+  {h:"挺",py:"tǐng",hv:"Đĩnh",pos:"Phó từ",g:"pt",mean:"Rất, khá",emoji:"⬆️",ex:"北京的冬天挺冷的。",exvi:"Mùa đông Bắc Kinh khá lạnh."},
+  {h:"有点儿",py:"yǒudiǎnr",hv:"Hữu điểm nhi",pos:"Phó từ",g:"pt",mean:"Hơi, một chút",emoji:"〽️",ex:"这件衣服有点儿大。",exvi:"Bộ đồ này hơi rộng."},
+  // Khác
+  {h:"它",py:"tā",hv:"Tha",pos:"Đại từ",g:"kh",mean:"Nó (chỉ vật)",emoji:"📌",ex:"它是我的衣服。",exvi:"Nó là quần áo của tôi."},
+  {h:"昨天",py:"zuótiān",hv:"Tạc thiên",pos:"Danh từ",g:"kh",mean:"Hôm qua",emoji:"📅",ex:"昨天我买了一条裙子。",exvi:"Hôm qua tôi đã mua một chiếc váy."},
+  {h:"别的",py:"biéde",hv:"Biệt đích",pos:"Đại từ",g:"kh",mean:"Cái khác",emoji:"🔁",ex:"你没有别的衣服吗？",exvi:"Bạn không có bộ đồ nào khác sao?"}
+];
+
+const groups = {qa:"Quần áo",lt:"Lượng từ",dt:"Động từ",ms:"Màu sắc",tt:"Miêu tả",pt:"Phó từ",kh:"Khác"};
+
+/* ============================ SPEECH ============================ */
+let zhVoice=null;
+function loadVoice(){
+  const vs=speechSynthesis.getVoices();
+  zhVoice=vs.find(v=>/zh|Chinese|中文|普通话/i.test(v.lang+v.name))||null;
+}
+if('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged=loadVoice; }
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='zh-CN'; if(zhVoice)u.voice=zhVoice; u.rate=.85;
+  speechSynthesis.speak(u);
+}
+
+/* ============================ NAV ============================ */
+document.getElementById('navbar').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#navbar button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById(e.target.dataset.t).classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ============================ WARM-UP ============================ */
+const warmupSet=["毛衣","衬衫","T恤","裤子","裙子","鞋","红","蓝","绿","黄","深","浅"];
+function buildWarmup(){
+  const g=document.getElementById('warmupGrid');
+  warmupSet.forEach(h=>{
+    const v=vocab.find(x=>x.h===h);
+    const front = v.color
+      ? `<div class="swatch-dot" style="background:${v.color}"></div><div class="zh">${v.h}</div>`
+      : `<div class="emoji">${v.emoji||"🀄"}</div><div class="zh">${v.h}</div>`;
+    const d=document.createElement('div');
+    d.className='flip';
+    d.innerHTML=`<div class="flip-inner">
+      <div class="face front">${front}<div class="hint">nhấp để lật</div></div>
+      <div class="face back"><div class="py">${v.py}</div><div class="mean">${v.mean}</div></div>
+    </div>`;
+    d.onclick=()=>{d.classList.toggle('flipped'); if(d.classList.contains('flipped'))speak(v.h);};
+    g.appendChild(d);
+  });
+}
+
+/* ============================ VOCAB ============================ */
+let curFilter='all';
+function buildFilter(){
+  const f=document.getElementById('vfilter');
+  const all=document.createElement('button');
+  all.textContent='Tất cả'; all.className='active'; all.onclick=()=>setFilter('all',all);
+  f.appendChild(all);
+  Object.keys(groups).forEach(k=>{
+    const b=document.createElement('button');
+    b.textContent=groups[k]; b.onclick=()=>setFilter(k,b); f.appendChild(b);
+  });
+}
+function setFilter(k,btn){
+  curFilter=k;
+  document.querySelectorAll('#vfilter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); buildVocab();
+}
+function buildVocab(){
+  const g=document.getElementById('vocabGrid'); g.innerHTML='';
+  vocab.filter(v=>curFilter==='all'||v.g===curFilter).forEach(v=>{
+    const visual = v.color
+      ? `<div class="swatch-dot" style="background:${v.color};width:54px;height:54px;margin:0"></div>`
+      : `<div class="vemoji">${v.emoji||"🀄"}</div>`;
+    const d=document.createElement('div');
+    d.className='vcard';
+    d.innerHTML=`<span class="pos">${v.pos}</span>
+      <div class="vtop">
+        <div class="vchar" title="Nghe">${v.h}</div>
+        ${visual}
+        <div class="vmeta"><div class="py">${v.py}</div><div class="hv">Hán Việt: ${v.hv}</div></div>
+      </div>
+      <div class="vmean">${v.mean}
+        <span class="speak" title="Nghe phát âm">🔊</span>
+      </div>
+      <div class="vex"><div class="exzh">${v.ex}</div><div class="exvi">${v.exvi}</div></div>`;
+    d.querySelector('.vchar').onclick=()=>speak(v.h);
+    d.querySelector('.speak').onclick=()=>speak(v.h);
+    d.querySelector('.exzh').onclick=()=>speak(v.ex);
+    g.appendChild(d);
+  });
+}
+
+/* ============================ ACTIVITY 1: MATCH ============================ */
+const matchPool=["毛衣","裙子","鞋","颜色","便宜","漂亮","穿","干净","昨天","脏","浅","新"];
+let selLeft=null,doneCount=0;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((m,n)=>m[0]-n[0]).map(x=>x[1]);}
+function initMatch(){
+  doneCount=0;selLeft=null;
+  const picks=shuffle(matchPool).slice(0,6).map(h=>vocab.find(v=>v.h===h));
+  const L=document.getElementById('matchLeft'),R=document.getElementById('matchRight');
+  L.innerHTML='';R.innerHTML='';
+  picks.forEach(v=>{const b=document.createElement('div');b.className='mbtn';b.innerHTML=`<span class="zh">${v.h}</span>`;b.dataset.h=v.h;
+    b.onclick=()=>{if(b.classList.contains('done'))return;document.querySelectorAll('#matchLeft .mbtn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selLeft=b;speak(v.h);};L.appendChild(b);});
+  shuffle(picks).forEach(v=>{const b=document.createElement('div');b.className='mbtn';b.textContent=v.mean;b.dataset.h=v.h;
+    b.onclick=()=>{if(!selLeft||b.classList.contains('done'))return;
+      if(selLeft.dataset.h===b.dataset.h){selLeft.classList.add('done');selLeft.classList.remove('sel');b.classList.add('done');selLeft=null;doneCount++;updateMatch();}
+      else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),350);}};R.appendChild(b);});
+  updateMatch();
+}
+function updateMatch(){
+  const p=document.getElementById('matchProg');
+  p.textContent= doneCount===6 ? '🎉 Hoàn thành! Giỏi lắm!' : `Đã ghép ${doneCount}/6`;
+}
+
+/* ============================ ACTIVITY 2: SENTENCE BUILDER ============================ */
+const sentences=[
+  {hint:"Bộ đồ này khá đẹp.",tokens:["这","件","衣服","挺","好看","的"]},
+  {hint:"Tôi thích quần áo màu nhạt.",tokens:["我","喜欢","浅","颜色","的","衣服"]},
+  {hint:"Cái quần này hơi rộng.",tokens:["这","条","裤子","有点儿","大"]},
+  {hint:"Bạn không có bộ đồ nào khác sao?",tokens:["你","没有","别的","衣服","吗"]},
+  {hint:"Hôm qua tôi đã mua một đôi giày.",tokens:["昨天","我","买","了","一双","鞋"]}
+];
+let bIdx=0,bAnswer=[];
+function loadBuilder(){
+  const s=sentences[bIdx];bAnswer=[];
+  document.getElementById('builderHint').textContent='👉 '+s.hint;
+  document.getElementById('builderAnswer').innerHTML='';
+  document.getElementById('builderFb').textContent='';
+  document.getElementById('builderProg').textContent=`Câu ${bIdx+1}/${sentences.length}`;
+  const bank=document.getElementById('builderBank');bank.innerHTML='';
+  shuffle(s.tokens.map((t,i)=>({t,i}))).forEach(o=>{
+    const el=document.createElement('div');el.className='tile zh';el.textContent=o.t;el.dataset.i=o.i;
+    el.onclick=()=>{el.classList.add('used');bAnswer.push(o.i);renderAnswer();speak(o.t);};
+    bank.appendChild(el);
+  });
+}
+function renderAnswer(){
+  const z=document.getElementById('builderAnswer');z.innerHTML='';
+  bAnswer.forEach((idx,pos)=>{
+    const t=sentences[bIdx].tokens[idx];
+    const el=document.createElement('div');el.className='tile zh';el.textContent=t;
+    el.onclick=()=>{bAnswer.splice(pos,1);
+      [...document.querySelectorAll('#builderBank .tile')].find(x=>+x.dataset.i===idx&&x.classList.contains('used')).classList.remove('used');
+      renderAnswer();};
+    z.appendChild(el);
+  });
+}
+function checkBuilder(){
+  const correct=sentences[bIdx].tokens.join('');
+  const got=bAnswer.map(i=>sentences[bIdx].tokens[i]).join('');
+  const fb=document.getElementById('builderFb');
+  if(got===correct){fb.textContent='✓ Chính xác!';fb.className='feedback ok';speak(correct);}
+  else{fb.textContent='✗ Chưa đúng, thử lại nhé.';fb.className='feedback no';}
+}
+function resetBuilder(){loadBuilder();}
+function nextBuilder(){bIdx=(bIdx+1)%sentences.length;loadBuilder();}
+
+/* ============================ GRAMMAR ============================ */
+const grammar=[
+  {t:"Cách dùng 挺",zh:"挺",rule:"Phó từ <b>挺 (tǐng)</b> bổ nghĩa cho tính từ, biểu thị mức độ tương đối cao (rất, khá). Thường dùng kèm <b>的</b> ở cuối câu.",
+   formula:"挺 + tính từ (+ 的)",
+   egs:[["你的毛衣挺漂亮的。","Áo len của bạn khá đẹp."],["学校商店的东西挺贵的。","Đồ ở cửa hàng trường khá đắt."],["北京的冬天挺冷的。","Mùa đông Bắc Kinh khá lạnh."]]},
+  {t:"Phân biệt 有(一)点儿 và (一)点儿",zh:"有点儿",rule:"<b>有(一)点儿</b> đứng <b>trước</b> tính từ, mang ý chê bai/không vừa lòng. <b>(一)点儿</b> đứng <b>sau</b> tính từ, chỉ mức độ ít. Chữ 一 có thể lược bỏ.",
+   formula:"有点儿 + tính từ  /  tính từ + 点儿",
+   egs:[["今天有(一)点儿冷。","Hôm nay hơi lạnh. (chê)"],["这件衣服大一点儿。","Bộ đồ này to hơn một chút."],["便宜点儿，好吗？","Rẻ hơn chút được không?"]]},
+  {t:"Cách dùng 别的",zh:"别的",rule:"<b>别的</b> nghĩa là “cái khác”. Đứng trước danh từ, <b>không cần lượng từ</b> ở giữa.",
+   formula:"别的 + danh từ",
+   egs:[["你有别的毛衣吗？","Bạn có áo len nào khác không?"],["这辆车比较便宜，别的都很贵。","Xe này khá rẻ, những cái khác đều đắt."]]},
+  {t:"Tổ hợp từ chữ 的",zh:"…的",rule:"Danh/đại/động/tính từ + <b>的</b> tạo thành một <b>tổ hợp dùng như danh từ</b>, thay cho danh từ đã biết để tránh lặp.",
+   formula:"X + 的  =  một danh từ",
+   egs:[["这本词典是英文的。","Cuốn từ điển này là (cuốn) tiếng Anh."],["那件衣服是他买的。","Bộ đồ kia là (đồ) anh ấy mua."],["新的容易丢。","Cái mới dễ bị mất."]]}
+];
+function buildGrammar(){
+  const c=document.getElementById('grammarCards');
+  grammar.forEach(gr=>{
+    const egs=gr.egs.map(e=>`<li><span class="exzh">${e[0]}</span> — <span class="exvi">${e[1]}</span></li>`).join('');
+    const d=document.createElement('div');d.className='gcard';
+    d.innerHTML=`<h3><span class="zh">${gr.zh}</span> · ${gr.t}</h3>
+      <div class="rule">${gr.rule}</div>
+      <div class="formula">${gr.formula}</div>
+      <ul class="egs">${egs}</ul>`;
+    d.querySelectorAll('.exzh').forEach(s=>{s.style.cursor='pointer';s.onclick=()=>speak(s.textContent);});
+    c.appendChild(d);
+  });
+}
+const quiz=[
+  {q:"这件衣服 ___ 漂亮的，我很喜欢。",opts:["挺","有点儿","别的"],a:0},
+  {q:"今天 ___ 冷，多穿点儿衣服吧。",opts:["挺","有点儿","它"],a:1},
+  {q:"你有 ___ 颜色的裙子吗？这条太深了。",opts:["挺","它","别的"],a:2},
+  {q:"这本词典是英文 ___ 。",opts:["的","了","吗"],a:0},
+  {q:"这条裤子 ___ 大，有小一点儿的吗？",opts:["挺","有点儿","别的"],a:1}
+];
+function buildQuiz(){
+  const box=document.getElementById('grammarQuiz');
+  quiz.forEach((item,qi)=>{
+    const d=document.createElement('div');d.className='qitem';
+    const opts=item.opts.map((o,oi)=>`<div class="opt zh" data-q="${qi}" data-o="${oi}">${o}</div>`).join('');
+    d.innerHTML=`<div class="q">${qi+1}. ${item.q}</div><div class="opts">${opts}</div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('.opt').forEach(o=>{
+    o.onclick=()=>{
+      const qi=+o.dataset.q,oi=+o.dataset.o;
+      const sib=box.querySelectorAll(`.opt[data-q="${qi}"]`);
+      sib.forEach(s=>s.classList.remove('correct','incorrect'));
+      if(oi===quiz[qi].a){o.classList.add('correct');speak(o.textContent);}
+      else{o.classList.add('incorrect');sib[quiz[qi].a].classList.add('correct');}
+    };
+  });
+}
+
+/* ============================ DIALOGUE ============================ */
+const dialogue=[
+  {s:"a",zh:"你好！我想买一件毛衣，有吗？",py:"Nǐ hǎo! Wǒ xiǎng mǎi yí jiàn máoyī, yǒu ma?",vi:"Xin chào! Tôi muốn mua một chiếc áo len, có không?"},
+  {s:"b",zh:"有。你喜欢什么颜色的？",py:"Yǒu. Nǐ xǐhuan shénme yánsè de?",vi:"Có. Bạn thích màu gì?"},
+  {s:"a",zh:"我喜欢浅颜色的，比如白的或者粉红的。",py:"Wǒ xǐhuan qiǎn yánsè de, bǐrú bái de huòzhě fěnhóng de.",vi:"Tôi thích màu nhạt, ví dụ màu trắng hoặc màu hồng."},
+  {s:"b",zh:"这件白的怎么样？挺好看的。",py:"Zhè jiàn bái de zěnmeyàng? Tǐng hǎokàn de.",vi:"Chiếc trắng này thế nào? Khá đẹp đấy."},
+  {s:"a",zh:"是挺好看，可是有点儿大。有别的吗？",py:"Shì tǐng hǎokàn, kěshì yǒudiǎnr dà. Yǒu biéde ma?",vi:"Đẹp thật, nhưng hơi rộng. Có cái khác không?"},
+  {s:"b",zh:"有，这件小一点儿，也很便宜。",py:"Yǒu, zhè jiàn xiǎo yìdiǎnr, yě hěn piányi.",vi:"Có, chiếc này nhỏ hơn chút, lại rất rẻ."},
+  {s:"a",zh:"太好了！我就买它吧。",py:"Tài hǎo le! Wǒ jiù mǎi tā ba.",vi:"Tuyệt quá! Vậy tôi mua nó nhé."}
+];
+function buildDialogue(){
+  const box=document.getElementById('dialogueBox');
+  dialogue.forEach(l=>{
+    const d=document.createElement('div');d.className='line '+l.s;
+    d.innerHTML=`<div class="avatar av-${l.s}">${l.s==='a'?'🙋':'🧑‍💼'}</div>
+      <div class="bubble"><div class="zh">${l.zh}</div><div class="py">${l.py}</div><div class="vi">${l.vi}</div></div>`;
+    d.querySelector('.bubble').onclick=()=>speak(l.zh);
+    box.appendChild(d);
+  });
+}
+let playing=false;
+function playAll(){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  dialogue.forEach((l,i)=>{
+    const u=new SpeechSynthesisUtterance(l.zh);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.82;
+    speechSynthesis.speak(u);
+  });
+}
+function toggleHide(type){
+  document.querySelectorAll('#dialogueBox .bubble').forEach(b=>b.classList.toggle('hide-'+type));
+}
+
+/* ============================ INIT ============================ */
+buildWarmup();buildFilter();buildVocab();initMatch();loadBuilder();buildGrammar();buildQuiz();buildDialogue();
+</script>
+</body>
+</html>
